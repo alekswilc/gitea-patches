@@ -1,0 +1,53 @@
+diff --git a/routers/web/repo/pull_review.go b/routers/web/repo/pull_review.go
+index 18e14e9b22..bdcd2af1e5 100644
+--- a/routers/web/repo/pull_review.go
++++ b/routers/web/repo/pull_review.go
+@@ -242,20 +242,21 @@ func SubmitReview(ctx *context.Context) {
+ 		return
+ 
+ 	// can not approve/reject your own PR
+-	case issues_model.ReviewTypeApprove, issues_model.ReviewTypeReject:
+-		if issue.IsPoster(ctx.Doer.ID) {
+-			var translated string
+-			if reviewType == issues_model.ReviewTypeApprove {
+-				translated = ctx.Locale.TrString("repo.issues.review.self.approval")
+-			} else {
+-				translated = ctx.Locale.TrString("repo.issues.review.self.rejection")
+-			}
+-
+-			ctx.Flash.Error(translated)
+-			ctx.JSONRedirect(fmt.Sprintf("%s/pulls/%d/files", ctx.Repo.RepoLink, issue.Index))
+-			return
+-		}
+-	}
++	// i can lol
++	// case issues_model.ReviewTypeApprove, issues_model.ReviewTypeReject:
++	// 	if issue.IsPoster(ctx.Doer.ID) {
++	// 		var translated string
++	// 		if reviewType == issues_model.ReviewTypeApprove {
++	// 			translated = ctx.Locale.TrString("repo.issues.review.self.approval")
++	// 		} else {
++	// 			translated = ctx.Locale.TrString("repo.issues.review.self.rejection")
++	// 		}
++
++	// 		ctx.Flash.Error(translated)
++	// 		ctx.JSONRedirect(fmt.Sprintf("%s/pulls/%d/files", ctx.Repo.RepoLink, issue.Index))
++	// 		return
++	// 	}
++	// }
+ 
+ 	var attachments []string
+ 	if setting.Attachment.Enabled {
+diff --git a/templates/repo/diff/new_review.tmpl b/templates/repo/diff/new_review.tmpl
+index 3bb01a139a..c71cb992c5 100644
+--- a/templates/repo/diff/new_review.tmpl
++++ b/templates/repo/diff/new_review.tmpl
+@@ -33,7 +33,7 @@
+ 				</div>
+ 			{{end}}
+ 			<div class="divider"></div>
+-			{{$showSelfTooltip := (and $.IsSigned ($.Issue.IsPoster $.SignedUser.ID))}}
++			{{$showSelfTooltip := false}}
+ 			{{if not $.Issue.IsClosed}}
+ 				{{if $showSelfTooltip}}
+ 					<span class="tw-inline-block" data-tooltip-content="{{ctx.Locale.Tr "repo.diff.review.self_approve"}}">
