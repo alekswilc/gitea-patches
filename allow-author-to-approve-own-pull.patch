@@ -34,7 +34,7 @@ index 18e14e9b22..bdcd2af1e5 100644
 +	// 		ctx.JSONRedirect(fmt.Sprintf("%s/pulls/%d/files", ctx.Repo.RepoLink, issue.Index))
 +	// 		return
 +	// 	}
-+	// }
++	}
  
  	var attachments []string
  	if setting.Attachment.Enabled {
